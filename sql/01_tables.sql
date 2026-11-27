@@ -1,9 +1,4 @@
--- =====================================================================
--- FitChain | 01_tables.sql
--- Tabelas e restrições de integridade (requisitos A2 e A3).
--- 11 tabelas em 3FN. Desnormalização deliberada: class_session.booked_count
--- (ver relatório, secção 2.3), mantida por trigger em 06.
--- =====================================================================
+
 SET search_path = gym;
 
 -- Clubes da cadeia.
@@ -57,7 +52,7 @@ CREATE TABLE member (
   CONSTRAINT chk_member_balance CHECK (balance >= 0),
   CONSTRAINT chk_member_email   CHECK (email LIKE '%_@_%._%'),
   -- Idade mínima de 16 anos na data de adesão. É um CHECK e não um trigger
-  -- porque só depende de colunas da própria linha (ver relatório, C3).
+  -- porque só depende de colunas da própria linha.
   CONSTRAINT chk_member_min_age CHECK (birth_date <= joined_on - INTERVAL '16 years')
 );
 
